@@ -211,7 +211,8 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <div id="sidebar-user-name" class="text-xs font-bold text-white truncate">Ibu Siti Aminah, S.E.</div>
-                            <div class="mt-1">
+                            <div id="sidebar-user-email" class="text-[11px] text-emerald-300/80 truncate mt-0.5">bendahara@sman1nusantara.sch.id</div>
+                            <div class="mt-1.5">
                                 <span id="sidebar-role-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/20">
                                     Bendahara (Admin)
                                 </span>
@@ -219,6 +220,12 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Edit Email Button (Admin Only) -->
+                <button onclick="openEditEmailModal()" class="admin-only-btn w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-900/80 hover:bg-emerald-800 text-emerald-100 border border-emerald-700/60 transition-all">
+                    <i data-lucide="mail-plus" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Edit Email Akun</span>
+                </button>
 
                 <!-- Ganti Password Button -->
                 <button onclick="openChangePasswordModal()" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-900/80 hover:bg-emerald-800 text-emerald-100 border border-emerald-700/60 transition-all">
@@ -254,6 +261,10 @@
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>Cloud Terhubung</span>
                     </span>
+                    <button onclick="openEditEmailModal()" title="Edit Email Akun" class="admin-only-btn p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                        <i data-lucide="mail" class="w-4 h-4 text-emerald-700"></i>
+                        <span class="hidden md:inline">Edit Email</span>
+                    </button>
                     <button onclick="openChangePasswordModal()" title="Ganti Password" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all">
                         <i data-lucide="key-round" class="w-4 h-4 text-emerald-700"></i>
                         <span class="hidden md:inline">Ganti Password</span>
@@ -774,6 +785,67 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL: EDIT EMAIL AKUN (ADMIN ONLY) ==================== -->
+    <div id="edit-email-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Edit Email Akun Bendahara</h3>
+                </div>
+                <button onclick="closeEditEmailModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <!-- Current Email Info -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="text-[11px] text-slate-500 font-medium">Email Terdaftar Saat Ini</div>
+                    <div id="ee-current-email" class="text-xs font-bold text-slate-800 truncate mt-0.5">bendahara@sman1nusantara.sch.id</div>
+                </div>
+
+                <!-- Error Alert Box -->
+                <div id="ee-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <span id="ee-error-text">Terjadi kesalahan.</span>
+                </div>
+
+                <!-- Edit Email Form -->
+                <form id="edit-email-form" onsubmit="handleEditEmail(event)" class="space-y-4">
+                    <div>
+                        <label for="ee-new-email" class="block text-xs font-semibold text-slate-700 mb-1">Alamat Email Baru</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="email" id="ee-new-email" required placeholder="bendahara.baru@sman1nusantara.sch.id" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="ee-password" class="block text-xs font-semibold text-slate-700 mb-1">Konfirmasi Kata Sandi Saat Ini</label>
+                        <div class="relative">
+                            <input type="password" id="ee-password" required placeholder="Masukkan kata sandi Anda" class="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                            <button type="button" onclick="togglePasswordVisibility('ee-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1.5">Diperlukan untuk memverifikasi identitas admin sebelum mengubah email.</p>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end gap-2.5">
+                        <button type="button" onclick="closeEditEmailModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
+                        <button type="submit" id="ee-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Simpan Email Baru</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL: KONFIRMASI HAPUS ==================== -->
     <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
@@ -825,6 +897,8 @@
             EmailAuthProvider,
             reauthenticateWithCredential,
             updatePassword,
+            updateEmail,
+            verifyBeforeUpdateEmail,
             sendPasswordResetEmail,
             onAuthStateChanged 
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -964,10 +1038,12 @@
 
             // Update profil sidebar
             const nameEl = document.getElementById('sidebar-user-name');
+            const emailEl = document.getElementById('sidebar-user-email');
             const avatarEl = document.getElementById('sidebar-avatar');
             const badgeEl = document.getElementById('sidebar-role-badge');
 
             nameEl.textContent = window.appState.userName || (isAdmin ? 'Bendahara Sekolah' : 'Kepala Sekolah');
+            if (emailEl) emailEl.textContent = window.appState.userEmail || '';
             avatarEl.textContent = (nameEl.textContent.charAt(0) || 'U').toUpperCase();
 
             if (isAdmin) {
@@ -1214,6 +1290,122 @@
                     showCpError("Terlalu banyak percobaan gagal. Silakan coba beberapa saat lagi.");
                 } else {
                     showCpError("Gagal memperbarui kata sandi: " + err.message);
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+                lucide.createIcons();
+            }
+        };
+
+        // ==================== FITUR EDIT EMAIL (ADMIN ONLY) ====================
+        window.openEditEmailModal = function() {
+            if (window.appState.role !== 'admin') {
+                showToast("Hanya Bendahara (Admin) yang memiliki izin mengubah email akun.", "error");
+                return;
+            }
+
+            const modal = document.getElementById('edit-email-modal');
+            const form = document.getElementById('edit-email-form');
+            const errorBox = document.getElementById('ee-error-box');
+
+            form.reset();
+            errorBox.classList.add('hidden');
+
+            const activeEmail = (auth && auth.currentUser && auth.currentUser.email) ? auth.currentUser.email : window.appState.userEmail;
+            document.getElementById('ee-current-email').textContent = activeEmail || 'bendahara@sman1nusantara.sch.id';
+
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && !sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeEditEmailModal = function() {
+            const modal = document.getElementById('edit-email-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handleEditEmail = async function(e) {
+            e.preventDefault();
+            if (window.appState.role !== 'admin') return;
+
+            const newEmail = document.getElementById('ee-new-email').value.trim();
+            const currentPwd = document.getElementById('ee-password').value;
+            const errorBox = document.getElementById('ee-error-box');
+            const errorText = document.getElementById('ee-error-text');
+            const submitBtn = document.getElementById('ee-submit-btn');
+
+            const showEeError = (msg) => {
+                errorText.textContent = msg;
+                errorBox.classList.remove('hidden');
+                lucide.createIcons();
+            };
+
+            errorBox.classList.add('hidden');
+
+            const activeEmail = (auth && auth.currentUser && auth.currentUser.email) ? auth.currentUser.email : window.appState.userEmail;
+            if (newEmail.toLowerCase() === (activeEmail || '').toLowerCase()) {
+                showEeError("Alamat email baru tidak boleh sama dengan email saat ini.");
+                return;
+            }
+
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyimpan...</span>`;
+            lucide.createIcons();
+
+            try {
+                const user = auth ? auth.currentUser : null;
+                let verificationSent = false;
+
+                if (user && user.email && !user.isAnonymous) {
+                    const credential = EmailAuthProvider.credential(user.email, currentPwd);
+                    await reauthenticateWithCredential(user, credential);
+                    try {
+                        await updateEmail(user, newEmail);
+                    } catch (updateErr) {
+                        if (updateErr.code === 'auth/operation-not-allowed') {
+                            await verifyBeforeUpdateEmail(user, newEmail);
+                            verificationSent = true;
+                        } else {
+                            throw updateErr;
+                        }
+                    }
+                } else {
+                    await new Promise(resolve => setTimeout(resolve, 400));
+                }
+
+                window.appState.userEmail = newEmail;
+                window.appState.userName = newEmail.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+
+                const emailEl = document.getElementById('sidebar-user-email');
+                const nameEl = document.getElementById('sidebar-user-name');
+                const avatarEl = document.getElementById('sidebar-avatar');
+                if (emailEl) emailEl.textContent = newEmail;
+                if (nameEl) nameEl.textContent = window.appState.userName;
+                if (avatarEl) avatarEl.textContent = (window.appState.userName.charAt(0) || 'B').toUpperCase();
+
+                closeEditEmailModal();
+                if (verificationSent) {
+                    showToast(`Tautan verifikasi perubahan email telah dikirim ke ${newEmail}.`, "success");
+                } else {
+                    showToast(`Email akun berhasil diubah menjadi ${newEmail}!`, "success");
+                }
+            } catch (err) {
+                if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+                    showEeError("Kata sandi yang Anda masukkan salah.");
+                } else if (err.code === 'auth/email-already-in-use') {
+                    showEeError("Alamat email tersebut sudah digunakan oleh akun lain.");
+                } else if (err.code === 'auth/invalid-email') {
+                    showEeError("Format alamat email tidak valid.");
+                } else {
+                    showEeError("Gagal mengubah email: " + err.message);
                 }
             } finally {
                 submitBtn.disabled = false;
